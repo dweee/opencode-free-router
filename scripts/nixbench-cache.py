@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Retain dedicated benchmark-job outputs; never run an output or mint a token."""
 import argparse
+import base64
 import fcntl
+from http.client import HTTPException
 import importlib.util
 import json
+import netrc
 import os
 from pathlib import Path
 import re
@@ -11,6 +14,9 @@ import shutil
 import stat
 import subprocess
 import sys
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
+import urllib.request
 
 STATE = Path('/var/lib/nixbench-cache')
 GCROOTS = Path('/nix/var/nix/gcroots/nixbench-cache')
@@ -113,9 +119,97 @@ def command(args):
     return result.stdout
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise HTTPError(req.full_url, code, msg, headers, fp)
+
+
+def _netrc_header(url):
+    netrc_path = os.environ.get('NIKS3_NETRC_FILE')
+    host = urlsplit(url).hostname
+    if not netrc_path or not host or not Path(netrc_path).is_file():
+        return {}
+    entry = netrc.netrc(netrc_path).authenticators(host)
+    if not entry:
+        return {}
+    login, _, password = entry
+    token = base64.b64encode(f'{login}:{password or ""}'.encode()).decode()
+    return {'Authorization': 'Basic ' + token}
+
+
+def confirm_expired_narinfo(url, store_path, timeout=15):
+    parsed = urlsplit(url)
+    store_hash = Path(store_path).name.split('-', 1)[0]
+    if parsed.scheme != 'https' or not parsed.hostname or not re.fullmatch(r'[0-9abcdfghijklmnpqrsvwxyz]{32}', store_hash):
+        raise ValueError('Invalid cache narinfo probe target')
+    target_url = f"{url.rstrip('/')}/{store_hash}.narinfo"
+    if urlsplit(target_url).hostname != parsed.hostname:
+        raise ValueError('Narinfo host mismatch')
+    req = urllib.request.Request(target_url, method='HEAD', headers=_netrc_header(url))
+    opener = urllib.request.build_opener(_NoRedirect())
+    try:
+        with opener.open(req, timeout=timeout):
+            return False
+    except HTTPError as error:
+        code = error.code
+        error.close()
+        if code == 404:
+            return True
+        raise RuntimeError('Cache data operation failed') from None
+    except (URLError, HTTPException, OSError):
+        raise RuntimeError('Cache data operation failed') from None
+
+
+def _parse_metadata(raw):
+    if len(raw) > 32 * 1024 * 1024:
+        raise ValueError('Closure metadata exceeds bounds')
+    metadata = json.loads(raw)
+    if isinstance(metadata, list):
+        metadata = {entry['path']: entry for entry in metadata}
+    if not isinstance(metadata, dict):
+        raise ValueError('Incomplete closure metadata')
+    return metadata
+
+
+def _probe_roots(url, flags, roots):
+    try:
+        metadata = _parse_metadata(command(['nix', 'path-info', '--store', url, '--json', '--recursive', *flags, *roots]))
+        if set(roots) <= metadata.keys() and all(isinstance(metadata.get(r), dict) for r in roots) and all(isinstance(v, dict) for v in metadata.values()):
+            return roots, metadata, False
+    except RuntimeError:
+        pass
+    live_roots = []
+    combined = {}
+    for root in roots:
+        missing = [root]
+        try:
+            meta_one = _parse_metadata(command(['nix', 'path-info', '--store', url, '--json', '--recursive', *flags, root]))
+            if root in meta_one and isinstance(meta_one[root], dict) and all(isinstance(v, dict) for v in meta_one.values()):
+                live_roots.append(root)
+                combined.update(meta_one)
+                continue
+            null_paths = [p for p, v in meta_one.items() if v is None]
+            if null_paths:
+                missing = null_paths
+        except RuntimeError:
+            pass
+        if all(confirm_expired_narinfo(url, p) for p in missing):
+            continue
+        raise RuntimeError('Cache data operation failed')
+    return live_roots, combined, True
+
+
+def _write_github_output(present):
+    output = os.environ.get('GITHUB_OUTPUT')
+    if output:
+        with open(output, 'a') as stream:
+            stream.write('has_outputs=' + str(present).lower() + '\n')
+
+
 def warm(path):
     roots = manifest(path)
     if not roots:
+        _write_github_output(False)
         return
     url = os.environ.get('NIKS3_READ_URL')
     if url != 'https://niks3.monke.fail/oidc':
@@ -129,13 +223,15 @@ def warm(path):
     flags = ['--option', 'trusted-public-keys', KEY, '--option', 'extra-trusted-public-keys', '',
              '--option', 'max-jobs', '0', '--option', 'builders', '', '--option', 'fallback', 'false',
              '--option', 'require-sigs', 'true']
-    raw = command(['nix', 'path-info', '--store', url, '--json', '--recursive', *flags, *roots])
-    if len(raw) > 32 * 1024 * 1024:
-        raise ValueError('Closure metadata exceeds bounds')
-    metadata = json.loads(raw)
-    if isinstance(metadata, list):
-        metadata = {entry['path']: entry for entry in metadata}
-    if not isinstance(metadata, dict) or not set(roots) <= metadata.keys():
+    live_roots, metadata, filtered = _probe_roots(url, flags, roots)
+    if filtered:
+        if path.is_symlink():
+            raise ValueError('Expected bounded regular manifest')
+        path.write_text(''.join(p + '\n' for p in live_roots))
+    _write_github_output(bool(live_roots))
+    if not live_roots:
+        return
+    if not set(live_roots) <= metadata.keys() or any(not isinstance(v, dict) for v in metadata.values()):
         raise ValueError('Incomplete closure metadata')
     policy.check_paths(metadata.keys())
     sizes = [entry['narSize'] for entry in metadata.values()]
@@ -153,10 +249,10 @@ def warm(path):
     # Multiple outputs receive root, root-2, ...; no builds are permitted.
     command(['nix-store', '--realise', '--add-root', str(temporary / 'nixbench-cache-seed'),
              '--indirect', '--option', 'substituters', url,
-             '--option', 'extra-substituters', '', *flags, *roots])
-    command(['nix', 'store', 'copy-sigs', '--substituter', url, '--recursive', *flags, *roots])
-    command(['nix', 'store', 'verify', '--recursive', '--sigs-needed', '1', *flags, *roots])
-    policy.runtime(roots)
+             '--option', 'extra-substituters', '', *flags, *live_roots])
+    command(['nix', 'store', 'copy-sigs', '--substituter', url, '--recursive', *flags, *live_roots])
+    command(['nix', 'store', 'verify', '--recursive', '--sigs-needed', '1', *flags, *live_roots])
+    policy.runtime(live_roots)
 
 
 def main():
