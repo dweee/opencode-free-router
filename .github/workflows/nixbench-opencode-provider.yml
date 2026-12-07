@@ -100,10 +100,10 @@ jobs:
       RANKING_FILE: data/nixbench-${{ matrix.provider }}-ranking.json
       PROGRESS_DIR: data/nixbench-progress/${{ matrix.provider }}
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
         persist-credentials: true
-    - uses: actions/setup-node@v7
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
       with:
         node-version: 24
     - name: Install protected completed-output recorder
@@ -147,7 +147,7 @@ jobs:
       run: |
         nix --version | grep -F 'Determinate Nix 3.24.1'
         nix store info --store daemon --json | jq -e '.trusted == false'
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
         repository: maximilianpw/nixbench
         ref: 290eb8c18d4a0833fcc3746662ff08766102232c
@@ -437,7 +437,7 @@ jobs:
       contents: read
       id-token: write
     outputs:
-      has_seed: ${{ steps.manifest.outputs.has_outputs }}
+      has_seed: ${{ steps.warm.outputs.has_outputs || 'false' }}
     steps:
     - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       with:
@@ -476,6 +476,7 @@ jobs:
       run: python3 ci/configure-niks3.py --oidc
       if: ${{ steps.manifest.outputs.has_outputs == 'true' }}
     - name: Restore signed public benchmark outputs without source builds
+      id: warm
       run: python3 scripts/nixbench-cache.py warm --manifest cache-index/outputs.txt
       if: ${{ steps.manifest.outputs.has_outputs == 'true' }}
     - name: Remove cache credentials before data export
@@ -485,7 +486,7 @@ jobs:
       run: python3 ci/transfer-closures.py export --directory cache-seed --manifest cache-index/outputs.txt
       env:
         MAX_CLOSURE_MIB: '8192'
-      if: ${{ steps.manifest.outputs.has_outputs == 'true' }}
+      if: ${{ steps.warm.outputs.has_outputs == 'true' }}
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       with:
         name: nixbench-cache-seed
@@ -493,7 +494,7 @@ jobs:
         compression-level: 0
         retention-days: 1
         if-no-files-found: error
-      if: ${{ steps.manifest.outputs.has_outputs == 'true' }}
+      if: ${{ steps.warm.outputs.has_outputs == 'true' }}
   publish-cache:
     name: Publish public cache data (${{ matrix.provider }})
     needs:

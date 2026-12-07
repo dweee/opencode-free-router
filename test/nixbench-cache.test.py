@@ -149,6 +149,71 @@ class Retention(unittest.TestCase):
             cache.warm(seed)
         command.assert_not_called()
 
+    def test_expired_seed_root_confirmed_404_is_pruned_and_live_root_survives(self):
+        seed = self.root / 'seed'
+        seed.write_text(A + '\n' + B + '\n')
+        gh_out = self.root / 'github_output'
+        meta_b = json.dumps({B: {'narSize': 9}}).encode()
+
+        def fake_cmd(args):
+            if args[:2] == ['nix', 'path-info']:
+                if args[-2:] == [A, B] or args[-1] == A:
+                    raise RuntimeError('Cache data operation failed')
+                if args[-1] == B:
+                    return meta_b
+            return b''
+
+        def fake_head(url, path):
+            return path == A
+
+        with patch.dict(os.environ, {'NIKS3_READ_URL': 'https://niks3.monke.fail/oidc', 'RUNNER_TEMP': str(self.root), 'GITHUB_OUTPUT': str(gh_out)}), \
+             patch.object(cache, 'command', side_effect=fake_cmd) as command, \
+             patch.object(cache, 'confirm_expired_narinfo', side_effect=fake_head), \
+             patch.object(cache.shutil, 'disk_usage', return_value=type('Space', (), {'free': 100 * 1024**3})()), \
+             patch.object(subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, stdout=B + '\n')):
+            cache.warm(seed)
+        self.assertEqual(cache.manifest(seed), [B])
+        self.assertEqual(gh_out.read_text(), 'has_outputs=true\n')
+        realise = next(c.args[0] for c in command.call_args_list if c.args[0][:2] == ['nix-store', '--realise'])
+        self.assertNotIn(A, realise)
+        self.assertIn(B, realise)
+
+    def test_all_expired_seed_roots_clear_manifest_and_skip_realise(self):
+        seed = self.root / 'seed'
+        seed.write_text(A + '\n')
+        gh_out = self.root / 'github_output'
+        with patch.dict(os.environ, {'NIKS3_READ_URL': 'https://niks3.monke.fail/oidc', 'GITHUB_OUTPUT': str(gh_out)}), \
+             patch.object(cache, 'command', side_effect=RuntimeError('Cache data operation failed')) as command, \
+             patch.object(cache, 'confirm_expired_narinfo', return_value=True):
+            cache.warm(seed)
+        self.assertEqual(cache.manifest(seed), [])
+        self.assertEqual(gh_out.read_text(), 'has_outputs=false\n')
+        self.assertEqual(command.call_count, 2)
+
+    def test_non_404_narinfo_probe_fails_closed(self):
+        import urllib.error
+        seed = self.root / 'seed'
+        seed.write_text(A + '\n')
+        netrc_file = self.root / 'netrc'
+        netrc_file.write_text('machine niks3.monke.fail login oidc password secret\n')
+        netrc_file.chmod(0o600)
+        for status in (401, 403, 500):
+            err = urllib.error.HTTPError('https://niks3.monke.fail/oidc/x.narinfo', status, 'err', {}, None)
+            opener = type('Opener', (), {'open': staticmethod(lambda *a, **k: (_ for _ in ()).throw(err))})()
+            with self.subTest(status=status), \
+                 patch.dict(os.environ, {'NIKS3_READ_URL': 'https://niks3.monke.fail/oidc', 'NIKS3_NETRC_FILE': str(netrc_file)}), \
+                 patch.object(cache, 'command', side_effect=RuntimeError('Cache data operation failed')), \
+                 patch.object(cache.urllib.request, 'build_opener', return_value=opener), \
+                 self.assertRaises(RuntimeError):
+                cache.warm(seed)
+        ok_resp = type('Resp', (), {'__enter__': lambda s: s, '__exit__': lambda *a: False})()
+        opener_200 = type('Opener', (), {'open': staticmethod(lambda *a, **k: ok_resp)})()
+        with patch.dict(os.environ, {'NIKS3_READ_URL': 'https://niks3.monke.fail/oidc', 'NIKS3_NETRC_FILE': str(netrc_file)}), \
+             patch.object(cache, 'command', side_effect=RuntimeError('Cache data operation failed')), \
+             patch.object(cache.urllib.request, 'build_opener', return_value=opener_200), \
+             self.assertRaises(RuntimeError):
+            cache.warm(seed)
+
 
 class WorkflowIsolation(unittest.TestCase):
     def setUp(self):
