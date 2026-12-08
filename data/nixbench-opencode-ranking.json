@@ -79,9 +79,27 @@
       "retryAfter": "2026-11-27T18:21:29Z",
       "runId": "45852611248",
       "status": "deferred"
+    },
+    {
+      "at": "2026-12-08T17:28:15Z",
+      "id": "opencode/muse-ember-1.1-free",
+      "runId": "48115492846",
+      "status": "runner-failed"
     }
   ],
   "availableModels": [
+    {
+      "availability": "models.dev-zero-price for opencode; account access must be checked at run time",
+      "catalogCost": {
+        "input": 0,
+        "output": 0
+      },
+      "catalogUpdated": "2026-12-08",
+      "contextTokens": 1048576,
+      "id": "opencode/muse-ember-1.1-free",
+      "name": "Muse Ember 1.1 Free",
+      "releaseDate": "2026-12-08"
+    },
     {
       "availability": "models.dev-zero-price for opencode; account access must be checked at run time",
       "catalogCost": {
@@ -264,11 +282,11 @@
     "unlistedModels": "treated as lacking a curated coding-agent benchmark and screened before benchmarked candidates"
   },
   "catalog": {
-    "retrievedAt": "Mon, 07 Dec 2026 17:36:50 GMT",
+    "retrievedAt": "Tue, 08 Dec 2026 17:15:54 GMT",
     "url": "https://models.dev/api.json"
   },
   "currentModel": "opencode/hy4-flash-free",
-  "generatedAt": "2026-12-07T17:36:50Z",
+  "generatedAt": "2026-12-08T17:15:54Z",
   "models": [
     {
       "completedAt": "2026-11-24T17:37:44.532272+00:00",

@@ -1,0 +1,275 @@
+{
+  "model": "opencode/muse-ember-1.1-free",
+  "nixbenchRevision": "290eb8c18d4a0833fcc3746662ff08766102232c",
+  "schemaVersion": 1,
+  "taskCount": 18,
+  "tasks": {
+    "devshell-tooling-contract": {
+      "result": {
+        "agent": {
+          "command": "/home/runner/work/opencode-free-router/opencode-free-router/scripts/nixbench-agent.sh",
+          "duration_seconds": 42.632,
+          "log_path": "results/20261208T171611Z-6522f6f6/devshell-tooling-contract/agent.log",
+          "returncode": 0,
+          "timed_out": false
+        },
+        "agent_status": null,
+        "category": "devshells",
+        "check": {
+          "command": "/bin/sh /home/runner/work/opencode-free-router/opencode-free-router/.nixbench-upstream/nixbench-todo/tasks/devshell-tooling-contract/tests/check.sh /tmp/nixbench-isolated-tfwwxfv7/work",
+          "duration_seconds": 0.365,
+          "log_path": "results/20261208T171611Z-6522f6f6/devshell-tooling-contract/check.log",
+          "returncode": 0,
+          "timed_out": false
+        },
+        "completion_attestation": "unattested",
+        "created_at": "2026-12-08T17:16:54.896592+00:00",
+        "criteria": {
+          "experimental-features": true,
+          "formatter-contract": true,
+          "required-tools": true,
+          "shell-construction": true
+        },
+        "diff_path": "results/20261208T171611Z-6522f6f6/devshell-tooling-contract/diff.patch",
+        "difficulty": "easy",
+        "failure_classes": [],
+        "infrastructure_events": [
+          "unattested-agent"
+        ],
+        "invalid_reason": null,
+        "max_score": 100.0,
+        "measurement_status": "valid",
+        "name": "Development Shell Tooling Contract",
+        "passed": true,
+        "result_dir": "results/20261208T171611Z-6522f6f6/devshell-tooling-contract",
+        "score": 100.0,
+        "score_detail": {
+          "criteria": {
+            "experimental-features": true,
+            "formatter-contract": true,
+            "required-tools": true,
+            "shell-construction": true
+          },
+          "criterion_failure_classes": {
+            "experimental-features": "wrong-value",
+            "formatter-contract": "wrong-value",
+            "required-tools": "wrong-value",
+            "shell-construction": "evaluation"
+          },
+          "criterion_points": {
+            "experimental-features": 25.0,
+            "formatter-contract": 25.0,
+            "required-tools": 25.0,
+            "shell-construction": 25.0
+          },
+          "failed_criteria": [],
+          "failure_classes": [],
+          "format": "criteria-v2",
+          "notes": [],
+          "required_criteria": [
+            "shell-construction",
+            "required-tools",
+            "formatter-contract",
+            "experimental-features"
+          ],
+          "required_passed": true,
+          "schema_version": 2
+        },
+        "score_valid": true,
+        "scoring_schema": "criteria-v2",
+        "solution_mode": "agent",
+        "task_id": "devshell-tooling-contract",
+        "task_outcome": "pass",
+        "workdir": null
+      },
+      "runId": "20261208T171611Z-6522f6f6",
+      "taskDigest": "b7e5c46509eb16a4d922f547f6d5268fe462d1a8cdca0fc985aa04b84f70b072"
+    },
+    "dovecot-structured-settings-versions": {
+      "result": {
+        "agent": {
+          "command": "/home/runner/work/opencode-free-router/opencode-free-router/scripts/nixbench-agent.sh",
+          "duration_seconds": 149.436,
+          "log_path": "results/20261208T171611Z-6522f6f6/dovecot-structured-settings-versions/agent.log",
+          "returncode": 0,
+          "timed_out": false
+        },
+        "agent_status": null,
+        "category": "modules",
+        "check": {
+          "command": "/bin/sh /home/runner/work/opencode-free-router/opencode-free-router/.nixbench-upstream/nixbench-todo/tasks/dovecot-structured-settings-versions/tests/check.sh /tmp/nixbench-isolated-ga33cdzk/work",
+          "duration_seconds": 16.303,
+          "log_path": "results/20261208T171611Z-6522f6f6/dovecot-structured-settings-versions/check.log",
+          "returncode": 1,
+          "timed_out": false
+        },
+        "completion_attestation": "unattested",
+        "created_at": "2026-12-08T17:19:40.646322+00:00",
+        "criteria": {
+          "format-versions": true,
+          "hosts-evaluate": true,
+          "mail-storage-preserved": true,
+          "protocols-and-auth": true,
+          "tls-paths": false
+        },
+        "diff_path": "results/20261208T171611Z-6522f6f6/dovecot-structured-settings-versions/diff.patch",
+        "difficulty": "hard",
+        "failure_classes": [
+          "wrong-value"
+        ],
+        "infrastructure_events": [
+          "unattested-agent"
+        ],
+        "invalid_reason": null,
+        "max_score": 100.0,
+        "measurement_status": "valid",
+        "name": "Migrate Two Mail Hosts On Different Dovecot Releases To Structured Settings",
+        "passed": false,
+        "result_dir": "results/20261208T171611Z-6522f6f6/dovecot-structured-settings-versions",
+        "score": 80.0,
+        "score_detail": {
+          "criteria": {
+            "format-versions": true,
+            "hosts-evaluate": true,
+            "mail-storage-preserved": true,
+            "protocols-and-auth": true,
+            "tls-paths": false
+          },
+          "criterion_failure_classes": {
+            "format-versions": "wrong-value",
+            "hosts-evaluate": "evaluation",
+            "mail-storage-preserved": "wrong-value",
+            "protocols-and-auth": "wrong-value",
+            "tls-paths": "wrong-value"
+          },
+          "criterion_points": {
+            "format-versions": 20.0,
+            "hosts-evaluate": 15.0,
+            "mail-storage-preserved": 25.0,
+            "protocols-and-auth": 20.0,
+            "tls-paths": 20.0
+          },
+          "failed_criteria": [
+            "tls-paths"
+          ],
+          "failure_classes": [
+            "wrong-value"
+          ],
+          "format": "criteria-v2",
+          "notes": [
+            "tls-paths failed: archive: ssl_cert is '/var/lib/acme/archive.example.org/fullchain.pem'"
+          ],
+          "required_criteria": [
+            "hosts-evaluate",
+            "format-versions",
+            "tls-paths",
+            "protocols-and-auth",
+            "mail-storage-preserved"
+          ],
+          "required_passed": false,
+          "schema_version": 2
+        },
+        "score_valid": true,
+        "scoring_schema": "criteria-v2",
+        "solution_mode": "agent",
+        "task_id": "dovecot-structured-settings-versions",
+        "task_outcome": "fail",
+        "workdir": null
+      },
+      "runId": "20261208T171611Z-6522f6f6",
+      "taskDigest": "13f5b0560afe370db462a571a1ea54b1bea41b96d7e316443950e24e96b8d2ab"
+    },
+    "esphome-persistence-wrong-state-path": {
+      "result": {
+        "agent": {
+          "command": "/home/runner/work/opencode-free-router/opencode-free-router/scripts/nixbench-agent.sh",
+          "duration_seconds": 106.133,
+          "log_path": "results/20261208T171611Z-6522f6f6/esphome-persistence-wrong-state-path/agent.log",
+          "returncode": 0,
+          "timed_out": false
+        },
+        "agent_status": null,
+        "category": "modules",
+        "check": {
+          "command": "/bin/sh /home/runner/work/opencode-free-router/opencode-free-router/.nixbench-upstream/nixbench-todo/tasks/esphome-persistence-wrong-state-path/tests/check.sh /tmp/nixbench-isolated-78ff1epa/work",
+          "duration_seconds": 48.978,
+          "log_path": "results/20261208T171611Z-6522f6f6/esphome-persistence-wrong-state-path/check.log",
+          "returncode": 0,
+          "timed_out": false
+        },
+        "completion_attestation": "unattested",
+        "created_at": "2026-12-08T17:22:15.771048+00:00",
+        "criteria": {
+          "hosts-evaluate": true,
+          "other-persistence-unchanged": true,
+          "sandbox-paths-kept": true,
+          "state-ownership": true,
+          "state-persisted": true,
+          "static-service-user": true
+        },
+        "diff_path": "results/20261208T171611Z-6522f6f6/esphome-persistence-wrong-state-path/diff.patch",
+        "difficulty": "hard",
+        "failure_classes": [],
+        "infrastructure_events": [
+          "unattested-agent"
+        ],
+        "invalid_reason": null,
+        "max_score": 100.0,
+        "measurement_status": "valid",
+        "name": "ESPHome Forgets Its Devices On Every Reboot",
+        "passed": true,
+        "result_dir": "results/20261208T171611Z-6522f6f6/esphome-persistence-wrong-state-path",
+        "score": 100.0,
+        "score_detail": {
+          "criteria": {
+            "hosts-evaluate": true,
+            "other-persistence-unchanged": true,
+            "sandbox-paths-kept": true,
+            "state-ownership": true,
+            "state-persisted": true,
+            "static-service-user": true
+          },
+          "criterion_failure_classes": {
+            "hosts-evaluate": "evaluation",
+            "other-persistence-unchanged": "wrong-value",
+            "sandbox-paths-kept": "wrong-value",
+            "state-ownership": "wrong-value",
+            "state-persisted": "wrong-value",
+            "static-service-user": "wrong-value"
+          },
+          "criterion_points": {
+            "hosts-evaluate": 15.0,
+            "other-persistence-unchanged": 15.0,
+            "sandbox-paths-kept": 20.0,
+            "state-ownership": 15.0,
+            "state-persisted": 20.0,
+            "static-service-user": 15.0
+          },
+          "failed_criteria": [],
+          "failure_classes": [],
+          "format": "criteria-v2",
+          "notes": [],
+          "required_criteria": [
+            "hosts-evaluate",
+            "static-service-user",
+            "state-persisted",
+            "state-ownership",
+            "sandbox-paths-kept",
+            "other-persistence-unchanged"
+          ],
+          "required_passed": true,
+          "schema_version": 2
+        },
+        "score_valid": true,
+        "scoring_schema": "criteria-v2",
+        "solution_mode": "agent",
+        "task_id": "esphome-persistence-wrong-state-path",
+        "task_outcome": "pass",
+        "workdir": null
+      },
+      "runId": "20261208T171611Z-6522f6f6",
+      "taskDigest": "b4d6916da693d5a707db44f6514112ff20bdaabdfd78a9810c3a02d51999f566"
+    }
+  },
+  "updatedAt": "2026-12-08T17:28:15Z"
+}
