@@ -282,12 +282,37 @@
     "unlistedModels": "treated as lacking a curated coding-agent benchmark and screened before benchmarked candidates"
   },
   "catalog": {
-    "retrievedAt": "Tue, 08 Dec 2026 17:15:54 GMT",
+    "retrievedAt": "Wed, 09 Dec 2026 19:31:14 GMT",
     "url": "https://models.dev/api.json"
   },
-  "currentModel": "opencode/hy4-flash-free",
-  "generatedAt": "2026-12-08T17:15:54Z",
+  "currentModel": "opencode/subq-savant-1.4-free",
+  "generatedAt": "2026-12-09T19:31:14Z",
   "models": [
+    {
+      "completedAt": "2026-12-09T20:53:01.332122+00:00",
+      "configuration": {
+        "agent": "opencode",
+        "provider": "opencode",
+        "shell": "Bubblewrap network-disabled; environment cleared; task worktree writable; system/Nix files read-only",
+        "tools": [
+          "read",
+          "edit",
+          "glob",
+          "grep",
+          "shell"
+        ],
+        "version": "opencode v2.0.18"
+      },
+      "id": "opencode/subq-savant-1.4-free",
+      "maxScore": 1800.0,
+      "passedTasks": 15,
+      "runId": "20261209T193128Z-93bb10a9",
+      "score": 1755.0,
+      "scoreRate": 0.975,
+      "status": "screening-only",
+      "taskCount": 18,
+      "trials": 1
+    },
     {
       "completedAt": "2026-11-24T17:37:44.532272+00:00",
       "configuration": {
