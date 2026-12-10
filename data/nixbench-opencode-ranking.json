@@ -85,6 +85,13 @@
       "id": "opencode/muse-ember-1.1-free",
       "runId": "48115492846",
       "status": "runner-failed"
+    },
+    {
+      "at": "2026-12-10T21:59:29Z",
+      "id": "opencode/flint-v1.1-free",
+      "retryAfter": "2026-12-11T21:59:29Z",
+      "runId": "48650739136",
+      "status": "deferred"
     }
   ],
   "availableModels": [
@@ -107,9 +114,9 @@
         "output": 0
       },
       "catalogUpdated": "2026-12-04",
-      "contextTokens": 1048576,
-      "id": "opencode/tinsel-alpha-free",
-      "name": "Tinsel Alpha Free",
+      "contextTokens": 4194304,
+      "id": "opencode/subq-savant-1.4-free",
+      "name": "SubQ Savant 1.4 Free",
       "releaseDate": "2026-12-04"
     },
     {
@@ -118,11 +125,11 @@
         "input": 0,
         "output": 0
       },
-      "catalogUpdated": "2026-12-04",
-      "contextTokens": 4194304,
-      "id": "opencode/subq-savant-1.4-free",
-      "name": "SubQ Savant 1.4 Free",
-      "releaseDate": "2026-12-04"
+      "catalogUpdated": "2026-12-02",
+      "contextTokens": 262144,
+      "id": "opencode/flint-v1.1-free",
+      "name": "Flint 1.1 Free",
+      "releaseDate": "2026-12-02"
     },
     {
       "availability": "models.dev-zero-price for opencode; account access must be checked at run time",
@@ -171,18 +178,6 @@
       "id": "opencode/iceman-free",
       "name": "Iceman Free",
       "releaseDate": "2026-11-06"
-    },
-    {
-      "availability": "models.dev-zero-price for opencode; account access must be checked at run time",
-      "catalogCost": {
-        "input": 0,
-        "output": 0
-      },
-      "catalogUpdated": "2026-10-21",
-      "contextTokens": 262144,
-      "id": "opencode/flint-40b-free",
-      "name": "Flint 40B Free",
-      "releaseDate": "2026-10-21"
     },
     {
       "availability": "models.dev-zero-price for opencode; account access must be checked at run time",
@@ -282,11 +277,11 @@
     "unlistedModels": "treated as lacking a curated coding-agent benchmark and screened before benchmarked candidates"
   },
   "catalog": {
-    "retrievedAt": "Wed, 09 Dec 2026 19:31:14 GMT",
+    "retrievedAt": "Thu, 10 Dec 2026 21:26:14 GMT",
     "url": "https://models.dev/api.json"
   },
   "currentModel": "opencode/subq-savant-1.4-free",
-  "generatedAt": "2026-12-09T19:31:14Z",
+  "generatedAt": "2026-12-10T21:26:15Z",
   "models": [
     {
       "completedAt": "2026-12-09T20:53:01.332122+00:00",
