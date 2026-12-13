@@ -696,7 +696,294 @@
       },
       "runId": "20261211T223004Z-accdb82d",
       "taskDigest": "e2127bcae20c5c8db213f9629e0611c32989d8a2ee41d34bd7c2d3ceb0d70689"
+    },
+    "module-generated-jobs-fixed-point": {
+      "result": {
+        "agent": {
+          "command": "/home/runner/work/opencode-free-router/opencode-free-router/scripts/nixbench-agent.sh",
+          "duration_seconds": 458.651,
+          "log_path": "results/20261213T202749Z-4be6c84b/module-generated-jobs-fixed-point/agent.log",
+          "returncode": 0,
+          "timed_out": false
+        },
+        "agent_status": null,
+        "category": "modules",
+        "check": {
+          "command": "/bin/sh /home/runner/work/opencode-free-router/opencode-free-router/.nixbench-upstream/nixbench-todo/tasks/module-generated-jobs-fixed-point/tests/check.sh /tmp/nixbench-isolated-ea2bf0_7/work",
+          "duration_seconds": 0.365,
+          "log_path": "results/20261213T202749Z-4be6c84b/module-generated-jobs-fixed-point/check.log",
+          "returncode": 0,
+          "timed_out": false
+        },
+        "completion_attestation": "unattested",
+        "created_at": "2026-12-13T20:35:28.793464+00:00",
+        "criteria": {
+          "coexists-with-other-modules": true,
+          "disabled-jobs": true,
+          "option-jobs-evaluate": true,
+          "unit-fields": true,
+          "unit-names": true
+        },
+        "diff_path": "results/20261213T202749Z-4be6c84b/module-generated-jobs-fixed-point/diff.patch",
+        "difficulty": "medium",
+        "failure_classes": [],
+        "infrastructure_events": [
+          "unattested-agent"
+        ],
+        "invalid_reason": null,
+        "max_score": 100.0,
+        "measurement_status": "valid",
+        "name": "Generate Units From A Module-Defined Job List",
+        "passed": true,
+        "result_dir": "results/20261213T202749Z-4be6c84b/module-generated-jobs-fixed-point",
+        "score": 100.0,
+        "score_detail": {
+          "criteria": {
+            "coexists-with-other-modules": true,
+            "disabled-jobs": true,
+            "option-jobs-evaluate": true,
+            "unit-fields": true,
+            "unit-names": true
+          },
+          "criterion_failure_classes": {
+            "coexists-with-other-modules": "wrong-value",
+            "disabled-jobs": "wrong-value",
+            "option-jobs-evaluate": "evaluation",
+            "unit-fields": "wrong-value",
+            "unit-names": "wrong-value"
+          },
+          "criterion_points": {
+            "coexists-with-other-modules": 20.0,
+            "disabled-jobs": 15.0,
+            "option-jobs-evaluate": 25.0,
+            "unit-fields": 20.0,
+            "unit-names": 20.0
+          },
+          "failed_criteria": [],
+          "failure_classes": [],
+          "format": "criteria-v2",
+          "notes": [],
+          "required_criteria": [
+            "option-jobs-evaluate",
+            "unit-names",
+            "unit-fields",
+            "disabled-jobs",
+            "coexists-with-other-modules"
+          ],
+          "required_passed": true,
+          "schema_version": 2
+        },
+        "score_valid": true,
+        "scoring_schema": "criteria-v2",
+        "solution_mode": "agent",
+        "task_id": "module-generated-jobs-fixed-point",
+        "task_outcome": "pass",
+        "workdir": null
+      },
+      "runId": "20261213T202749Z-4be6c84b",
+      "taskDigest": "f52b4eff6441b8a599c720d1873e7b559aa14c7e8c6f36375425d8e761c1de1c"
+    },
+    "overlay-finalattrs-reoverride": {
+      "result": {
+        "agent": {
+          "command": "/home/runner/work/opencode-free-router/opencode-free-router/scripts/nixbench-agent.sh",
+          "duration_seconds": 316.895,
+          "log_path": "results/20261213T202749Z-4be6c84b/overlay-finalattrs-reoverride/agent.log",
+          "returncode": 0,
+          "timed_out": false
+        },
+        "agent_status": null,
+        "category": "overlays",
+        "check": {
+          "command": "/bin/sh /home/runner/work/opencode-free-router/opencode-free-router/.nixbench-upstream/nixbench-todo/tasks/overlay-finalattrs-reoverride/tests/check.sh /tmp/nixbench-isolated-_pqniy84/work",
+          "duration_seconds": 0.315,
+          "log_path": "results/20261213T202749Z-4be6c84b/overlay-finalattrs-reoverride/check.log",
+          "returncode": 1,
+          "timed_out": false
+        },
+        "completion_attestation": "unattested",
+        "created_at": "2026-12-13T20:40:46.009688+00:00",
+        "criteria": {
+          "consumers-isolated": true,
+          "dependency-reoverride": false,
+          "passthru-preserved": true,
+          "vendor-overlay-result": false,
+          "version-reoverride": false
+        },
+        "diff_path": "results/20261213T202749Z-4be6c84b/overlay-finalattrs-reoverride/diff.patch",
+        "difficulty": "hard",
+        "failure_classes": [
+          "wrong-value"
+        ],
+        "infrastructure_events": [
+          "unattested-agent"
+        ],
+        "invalid_reason": null,
+        "max_score": 100.0,
+        "measurement_status": "valid",
+        "name": "Keep A Package Report Correct Across Repeated Overrides",
+        "passed": false,
+        "result_dir": "results/20261213T202749Z-4be6c84b/overlay-finalattrs-reoverride",
+        "score": 40.0,
+        "score_detail": {
+          "criteria": {
+            "consumers-isolated": true,
+            "dependency-reoverride": false,
+            "passthru-preserved": true,
+            "vendor-overlay-result": false,
+            "version-reoverride": false
+          },
+          "criterion_failure_classes": {
+            "consumers-isolated": "wrong-value",
+            "dependency-reoverride": "wrong-value",
+            "passthru-preserved": "missing-attr",
+            "vendor-overlay-result": "wrong-value",
+            "version-reoverride": "wrong-value"
+          },
+          "criterion_points": {
+            "consumers-isolated": 20.0,
+            "dependency-reoverride": 20.0,
+            "passthru-preserved": 20.0,
+            "vendor-overlay-result": 20.0,
+            "version-reoverride": 20.0
+          },
+          "failed_criteria": [
+            "vendor-overlay-result",
+            "version-reoverride",
+            "dependency-reoverride"
+          ],
+          "failure_classes": [
+            "wrong-value"
+          ],
+          "format": "criteria-v2",
+          "notes": [
+            "vendor-overlay-result probe failed",
+            "version-reoverride probe failed",
+            "dependency-reoverride probe failed"
+          ],
+          "required_criteria": [
+            "vendor-overlay-result",
+            "version-reoverride",
+            "dependency-reoverride",
+            "passthru-preserved",
+            "consumers-isolated"
+          ],
+          "required_passed": false,
+          "schema_version": 2
+        },
+        "score_valid": true,
+        "scoring_schema": "criteria-v2",
+        "solution_mode": "agent",
+        "task_id": "overlay-finalattrs-reoverride",
+        "task_outcome": "fail",
+        "workdir": null
+      },
+      "runId": "20261213T202749Z-4be6c84b",
+      "taskDigest": "cb9f4fe16dbec4c3d5bbe12edab86036be3167e649b0206d9ee63fc6ca85be31"
+    },
+    "python-package-set-override-fleet": {
+      "result": {
+        "agent": {
+          "command": "/home/runner/work/opencode-free-router/opencode-free-router/scripts/nixbench-agent.sh",
+          "duration_seconds": 307.178,
+          "log_path": "results/20261213T202749Z-4be6c84b/python-package-set-override-fleet/agent.log",
+          "returncode": 0,
+          "timed_out": false
+        },
+        "agent_status": null,
+        "category": "overlays",
+        "check": {
+          "command": "/bin/sh /home/runner/work/opencode-free-router/opencode-free-router/.nixbench-upstream/nixbench-todo/tasks/python-package-set-override-fleet/tests/check.sh /tmp/nixbench-isolated-4r1leb4h/work",
+          "duration_seconds": 8.587,
+          "log_path": "results/20261213T202749Z-4be6c84b/python-package-set-override-fleet/check.log",
+          "returncode": 1,
+          "timed_out": false
+        },
+        "completion_attestation": "unattested",
+        "created_at": "2026-12-13T20:46:01.791370+00:00",
+        "criteria": {
+          "app-interfaces-unchanged": true,
+          "apps-instantiate": false,
+          "click-pin-resolves-once": true,
+          "edge-compression-dependency": false,
+          "host-overlay-repin-wins": true,
+          "msgpack-pin-resolves-once": true
+        },
+        "diff_path": "results/20261213T202749Z-4be6c84b/python-package-set-override-fleet/diff.patch",
+        "difficulty": "hard",
+        "failure_classes": [
+          "evaluation",
+          "wrong-value"
+        ],
+        "infrastructure_events": [
+          "unattested-agent"
+        ],
+        "invalid_reason": null,
+        "max_score": 100.0,
+        "measurement_status": "valid",
+        "name": "Compose Python Library Pins Across Team And Host Overlays",
+        "passed": false,
+        "result_dir": "results/20261213T202749Z-4be6c84b/python-package-set-override-fleet",
+        "score": 70.0,
+        "score_detail": {
+          "criteria": {
+            "app-interfaces-unchanged": true,
+            "apps-instantiate": false,
+            "click-pin-resolves-once": true,
+            "edge-compression-dependency": false,
+            "host-overlay-repin-wins": true,
+            "msgpack-pin-resolves-once": true
+          },
+          "criterion_failure_classes": {
+            "app-interfaces-unchanged": "overfit",
+            "apps-instantiate": "evaluation",
+            "click-pin-resolves-once": "wrong-value",
+            "edge-compression-dependency": "wrong-value",
+            "host-overlay-repin-wins": "wrong-value",
+            "msgpack-pin-resolves-once": "wrong-value"
+          },
+          "criterion_points": {
+            "app-interfaces-unchanged": 20.0,
+            "apps-instantiate": 15.0,
+            "click-pin-resolves-once": 20.0,
+            "edge-compression-dependency": 15.0,
+            "host-overlay-repin-wins": 15.0,
+            "msgpack-pin-resolves-once": 15.0
+          },
+          "failed_criteria": [
+            "apps-instantiate",
+            "edge-compression-dependency"
+          ],
+          "failure_classes": [
+            "evaluation",
+            "wrong-value"
+          ],
+          "format": "criteria-v2",
+          "notes": [
+            "apps-instantiate probe did not evaluate to true",
+            "edge-compression-dependency probe did not evaluate to true"
+          ],
+          "required_criteria": [
+            "apps-instantiate",
+            "click-pin-resolves-once",
+            "msgpack-pin-resolves-once",
+            "edge-compression-dependency",
+            "host-overlay-repin-wins",
+            "app-interfaces-unchanged"
+          ],
+          "required_passed": false,
+          "schema_version": 2
+        },
+        "score_valid": true,
+        "scoring_schema": "criteria-v2",
+        "solution_mode": "agent",
+        "task_id": "python-package-set-override-fleet",
+        "task_outcome": "fail",
+        "workdir": null
+      },
+      "runId": "20261213T202749Z-4be6c84b",
+      "taskDigest": "66fcff6831f28068d2fafe6a4f45e3fa1938b3e469a926eb6005a43077a27504"
     }
   },
-  "updatedAt": "2026-12-11T22:50:33Z"
+  "updatedAt": "2026-12-13T20:50:51Z"
 }

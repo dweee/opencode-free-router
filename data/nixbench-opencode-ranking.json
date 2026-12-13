@@ -87,10 +87,10 @@
       "status": "runner-failed"
     },
     {
-      "at": "2026-12-11T22:50:33Z",
+      "at": "2026-12-13T20:50:51Z",
       "id": "opencode/flint-v1.1-free",
-      "retryAfter": "2026-12-12T22:50:33Z",
-      "runId": "48888979530",
+      "retryAfter": "2026-12-14T20:50:51Z",
+      "runId": "49159317367",
       "status": "deferred"
     }
   ],
@@ -265,11 +265,11 @@
     "unlistedModels": "treated as lacking a curated coding-agent benchmark and screened before benchmarked candidates"
   },
   "catalog": {
-    "retrievedAt": "Sat, 12 Dec 2026 21:07:16 GMT",
+    "retrievedAt": "Sun, 13 Dec 2026 20:27:32 GMT",
     "url": "https://models.dev/api.json"
   },
   "currentModel": "opencode/subq-savant-1.4-free",
-  "generatedAt": "2026-12-12T21:07:16Z",
+  "generatedAt": "2026-12-13T20:27:32Z",
   "models": [
     {
       "completedAt": "2026-12-09T20:53:01.332122+00:00",
