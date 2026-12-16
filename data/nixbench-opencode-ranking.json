@@ -87,14 +87,26 @@
       "status": "runner-failed"
     },
     {
-      "at": "2026-12-15T00:00:29Z",
+      "at": "2026-12-16T02:02:00Z",
       "id": "opencode/flint-v1.1-free",
-      "retryAfter": "2026-12-16T00:00:29Z",
-      "runId": "49419876006",
+      "retryAfter": "2026-12-17T02:02:00Z",
+      "runId": "49693962517",
       "status": "deferred"
     }
   ],
   "availableModels": [
+    {
+      "availability": "models.dev-zero-price for opencode; account access must be checked at run time",
+      "catalogCost": {
+        "input": 0,
+        "output": 0
+      },
+      "catalogUpdated": "2026-12-14",
+      "contextTokens": 200000,
+      "id": "opencode/deepseek-v4.1-flash-free",
+      "name": "DeepSeek V4.1 Flash 1214 Free",
+      "releaseDate": "2026-12-14"
+    },
     {
       "availability": "models.dev-zero-price for opencode; account access must be checked at run time",
       "catalogCost": {
@@ -166,18 +178,6 @@
       "id": "opencode/iceman-free",
       "name": "Iceman Free",
       "releaseDate": "2026-11-06"
-    },
-    {
-      "availability": "models.dev-zero-price for opencode; account access must be checked at run time",
-      "catalogCost": {
-        "input": 0,
-        "output": 0
-      },
-      "catalogUpdated": "2026-10-17",
-      "contextTokens": 200000,
-      "id": "opencode/deepseek-v4.1-flash-free",
-      "name": "DeepSeek V4.1 Flash Free",
-      "releaseDate": "2026-10-17"
     },
     {
       "availability": "models.dev-zero-price for opencode; account access must be checked at run time",
@@ -265,11 +265,11 @@
     "unlistedModels": "treated as lacking a curated coding-agent benchmark and screened before benchmarked candidates"
   },
   "catalog": {
-    "retrievedAt": "Mon, 14 Dec 2026 23:33:56 GMT",
+    "retrievedAt": "Wed, 16 Dec 2026 01:38:54 GMT",
     "url": "https://models.dev/api.json"
   },
   "currentModel": "opencode/subq-savant-1.4-free",
-  "generatedAt": "2026-12-14T23:33:56Z",
+  "generatedAt": "2026-12-16T01:38:54Z",
   "models": [
     {
       "completedAt": "2026-12-09T20:53:01.332122+00:00",
