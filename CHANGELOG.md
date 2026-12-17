@@ -6,6 +6,10 @@ release. A `[minor]` or `[major]` marker in a commit subject picks the bump; oth
 
 ## Unreleased
 
+- Do not spend the switch budget on bad keys or gone models (upstream 0.1.4)
+- Match only 'Request too large' for token-cap failover (upstream 0.1.4)
+- Fail over on per-minute token caps smaller than the request (upstream 0.1.4)
+
 ## 0.1.8 — 2026-10-26
 
 - Add OpenCode free model NixBench screening flow
@@ -29,6 +33,7 @@ release. A `[minor]` or `[major]` marker in a commit subject picks the bump; oth
 - Use explicit OpenRouter-compatible provider for NixBench
 - Allow slower free-model NixBench runs
 - Register newly free models for OpenCode screening
+
 
 ## 0.1.3 — 2026-10-19
 
