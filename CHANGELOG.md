@@ -6,6 +6,8 @@ release. A `[minor]` or `[major]` marker in a commit subject picks the bump; oth
 
 ## Unreleased
 
+## 0.1.9 — 2026-12-17
+
 - Do not spend the switch budget on bad keys or gone models (upstream 0.1.4)
 - Match only 'Request too large' for token-cap failover (upstream 0.1.4)
 - Fail over on per-minute token caps smaller than the request (upstream 0.1.4)
