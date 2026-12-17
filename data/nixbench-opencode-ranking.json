@@ -265,11 +265,11 @@
     "unlistedModels": "treated as lacking a curated coding-agent benchmark and screened before benchmarked candidates"
   },
   "catalog": {
-    "retrievedAt": "Wed, 16 Dec 2026 16:23:16 GMT",
+    "retrievedAt": "Thu, 17 Dec 2026 12:03:11 GMT",
     "url": "https://models.dev/api.json"
   },
   "currentModel": "opencode/subq-savant-1.4-free",
-  "generatedAt": "2026-12-16T16:23:17Z",
+  "generatedAt": "2026-12-17T12:03:11Z",
   "models": [
     {
       "completedAt": "2026-12-09T20:53:01.332122+00:00",
@@ -567,6 +567,31 @@
       "runId": "20261128T143832Z-22927b48",
       "score": 1375.0,
       "scoreRate": 0.763889,
+      "status": "screening-only",
+      "taskCount": 18,
+      "trials": 1
+    },
+    {
+      "completedAt": "2026-12-17T12:09:54.462792+00:00",
+      "configuration": {
+        "agent": "opencode",
+        "provider": "opencode",
+        "shell": "Bubblewrap network-disabled; environment cleared; task worktree writable; system/Nix files read-only",
+        "tools": [
+          "read",
+          "edit",
+          "glob",
+          "grep",
+          "shell"
+        ],
+        "version": "opencode v2.0.18"
+      },
+      "id": "opencode/flint-v1.1-free",
+      "maxScore": 1800.0,
+      "passedTasks": 5,
+      "runId": "20261217T120329Z-2966a17f",
+      "score": 980.0,
+      "scoreRate": 0.544444,
       "status": "screening-only",
       "taskCount": 18,
       "trials": 1
