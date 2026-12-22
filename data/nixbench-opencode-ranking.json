@@ -253,11 +253,11 @@
     "unlistedModels": "treated as lacking a curated coding-agent benchmark and screened before benchmarked candidates"
   },
   "catalog": {
-    "retrievedAt": "Mon, 21 Dec 2026 13:37:12 GMT",
+    "retrievedAt": "Tue, 22 Dec 2026 13:03:40 GMT",
     "url": "https://models.dev/api.json"
   },
   "currentModel": "opencode/subq-savant-1.4-free",
-  "generatedAt": "2026-12-21T13:37:12Z",
+  "generatedAt": "2026-12-22T13:03:40Z",
   "models": [
     {
       "completedAt": "2026-12-09T20:53:01.332122+00:00",
